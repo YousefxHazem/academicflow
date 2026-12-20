@@ -1,0 +1,15 @@
+# Secrets: never upload these
+.env
+**/.env
+!**/.env.example
+!**/.env.static
+# Downloaded or installed on first start
+node_modules/
+runtime/
+client/dist/
+# Local data
+data/
+server/uploads/
+*.log
+.DS_Store
+Thumbs.db

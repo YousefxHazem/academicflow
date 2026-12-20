@@ -1,0 +1,18 @@
+{
+  "name": "academicflow",
+  "private": true,
+  "description": "AcademicFlow: AI-Powered Curriculum Content Generation and School Operations Management System",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "demo": "npm run build --prefix client && npm run dev:memory --prefix server",
+    "dev:api": "npm run dev:memory --prefix server",
+    "dev:web": "npm run dev --prefix client",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "setup": "npm run install:all && npm run build",
+    "local": "npm run local --prefix server",
+    "local:reset": "npm run local:reset --prefix server",
+    "setkey": "node server/scripts/setkey.js"
+  }
+}

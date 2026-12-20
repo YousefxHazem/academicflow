@@ -1,0 +1,45 @@
+{
+  "name": "academicflow-server",
+  "version": "1.0.0",
+  "description": "AcademicFlow API (Node.js + Express + MongoDB + Claude API)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "dev:memory": "node src/devMemory.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "local": "node src/local.js",
+    "local:reset": "node src/local.js --reset"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "docx": "^9.0.2",
+    "dotenv": "^18.0.4",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mathjax-full": "^3.2.2",
+    "mongodb-memory-server": "^11.3.0",
+    "mongoose": "^9.10.2",
+    "multer": "^2.4.0",
+    "pdfkit": "^0.20.2",
+    "pptxgenjs": "^4.0.1",
+    "svg-to-pdfkit": "^0.1.8"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "7.0.14"
+    }
+  }
+}
