@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/YousefxHazem/academicflow/actions/workflows/ci.yml/badge.svg)](https://github.com/YousefxHazem/academicflow/actions/workflows/ci.yml)
 
+**Try it live:** https://academicflow-wmmx.onrender.com (sign in with any of the demo accounts on the login page. The free server sleeps when nobody is using it, so the first visit can take about a minute to wake up.)
+
 AcademicFlow helps teachers spend less time on paperwork. A teacher picks what they need, like a lesson plan, a worksheet or a final exam, and the app writes it from their own syllabus and school template. The same platform also handles the day to day running of a school: attendance, leave, notices and problem reports.
 
 Designed and built by **Yousef Hazem Abdulwahed** for schools and universities in Bahrain, as my graduation project (CSC426) at Applied Science University.
@@ -16,7 +18,7 @@ Designed and built by **Yousef Hazem Abdulwahed** for schools and universities i
 - **Document generation.** Exports to PDF, Word and PowerPoint, and fills in each school's own Word template.
 - **Arabic and English.** Full right to left support, plus dark mode and a phone friendly layout.
 - **Testing and quality.** 144 automated tests, browser tests with Playwright, and a usability study with real users.
-- **DevOps.** Runs anywhere with Docker and docker compose, and GitHub Actions runs the tests and builds the Docker image on every push.
+- **DevOps.** Runs anywhere with Docker and docker compose, and GitHub Actions runs the tests and builds the Docker image on every push. Deployed live on Render from a Dockerfile.
 - **Easy to run.** One click start on Mac and Windows that downloads and sets up everything by itself.
 
 ![Teacher dashboard](docs/screenshots/teacher.png)
@@ -66,6 +68,10 @@ Anything you create is saved in the `data` folder. To go back to fresh demo data
 **Seeing the AI without a key.** The demo teacher's library is full of real material that Claude wrote for each week's topic: lesson plans, worksheets, classwork, homework, quizzes, exams and presentations. If you ask for one of those topics without a key, you get Claude's saved version, streamed the same way. Try "Integration by parts", which has every kind of material saved. For real content, double click **Set AI Key** in the Start Here folder, paste a Claude or Google Gemini key, and start the app again. The key stays in `server/.env` on your computer and is never uploaded.
 
 **GPS clock in.** If you aren't at the school, tick **Demo: use school location** on the Attendance page. To test the real check, sign in as an admin, open School settings and press **Use my current location as the gate**.
+
+### Live demo on Render
+
+The live link runs from `Dockerfile.render` and `render.yaml`. MongoDB starts inside the same container and the demo data is loaded fresh on every start, so visitors can't break anything for the next person.
 
 ### With Docker
 
