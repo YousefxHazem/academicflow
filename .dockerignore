@@ -1,0 +1,10 @@
+**/node_modules
+**/.env
+**/dist
+runtime
+data
+server/uploads
+.git
+docs
+Start Here
+tests-e2e

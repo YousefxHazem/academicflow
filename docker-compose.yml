@@ -1,0 +1,21 @@
+# Run with: docker compose up --build   then open http://localhost:5000
+# Demo logins (password Password123!): teacher.asu@academicflow.bh, admin.asu@academicflow.bh, ministry@academicflow.bh
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - academicflow-data:/data/db
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/academicflow
+      JWT_SECRET: change-this-to-a-long-random-secret
+      SEED_DEMO: "1"
+      # Optional: put ANTHROPIC_API_KEY in a .env file next to this one to write new material
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - mongo
+volumes:
+  academicflow-data:

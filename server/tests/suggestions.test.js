@@ -1,5 +1,5 @@
 // Suggestions on every dashboard come from the data, and the demo has something for each one.
-const { describe, test, before, after } = require('node:test');
+const { describe, test, before, after, mock } = require('node:test');
 const { expect } = require('./expect');
 const request = require('supertest');
 const { start, stop } = require('./setup');
@@ -8,6 +8,9 @@ let app, M, teacher, admin, ministry;
 const login = async (email) => `Bearer ${(await request(app).post('/api/auth/login').send({ email, password: 'Password123!' })).body.token}`;
 
 before(async () => {
+  // Cover suggestions look at the next school days, so pin the date to a normal term week.
+  // Without this the tests would fail during exam weeks and holidays.
+  mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-10T09:00:00Z') });
   await start();
   app = require('../src/app');
   M = require('../src/models');
@@ -16,7 +19,7 @@ before(async () => {
   admin = await login('admin.asu@academicflow.bh');
   ministry = await login('ministry@academicflow.bh');
 });
-after(stop);
+after(async () => { await stop(); mock.timers.reset(); });
 
 const areas = (r) => new Set(r.body.suggestions.map((s) => s.area));
 describe('suggestions', () => {
