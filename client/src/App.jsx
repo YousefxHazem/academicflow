@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import TeacherHome from './pages/teacher/TeacherHome';
 import Generate from './pages/teacher/Generate';
 import { Library, LibraryItem } from './pages/teacher/Library';
+import Ask from './pages/teacher/Ask';
 import Attendance from './pages/teacher/Attendance';
 import Leave from './pages/teacher/Leave';
 import Problems from './pages/teacher/Problems';
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="calendar" element={<Calendar />} />
         <Route path="inbox" element={<Inbox />} />
         <Route path="templates" element={<Templates />} />
+        <Route path="ask" element={<Ask />} />
       </Route>
       <Route path="/admin" element={<RoleRoute role="admin" />}>
         <Route index element={<AdminHome />} />

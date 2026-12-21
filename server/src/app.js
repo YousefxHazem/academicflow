@@ -41,6 +41,7 @@ app.use('/api/planning', require('./routes/planning'));
 app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/doc-templates', require('./routes/docTemplates'));
 app.use('/api/suggestions', require('./routes/suggestions'));
+app.use('/api/ask', require('./routes/ask'));
 app.use('/api', notFound);
 
 // In production the built React app is served from the same origin.

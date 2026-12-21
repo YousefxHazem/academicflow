@@ -11,7 +11,7 @@ import { useNoticesChanged } from '../lib/notices';
 
 // [path, text, icon, count key]
 const NAV = {
-  teacher: [[null, [['/teacher', 'My day', 'home'], ['/teacher/generate', 'Make material', 'spark'], ['/teacher/library', 'Library', 'book', 'lib'], ['/teacher/inbox', 'Inbox', 'bell', 'inbox']]],
+  teacher: [[null, [['/teacher', 'My day', 'home'], ['/teacher/generate', 'Make material', 'spark'], ['/teacher/library', 'Library', 'book', 'lib'], ['/teacher/ask', 'Ask AcademicFlow', 'search'], ['/teacher/inbox', 'Inbox', 'bell', 'inbox']]],
     ['Planning', [['/teacher/courses', 'Term plans', 'layers'], ['/teacher/calendar', 'Calendar', 'calendar'], ['/teacher/templates', 'Word templates', 'file']]],
     ['My work', [['/teacher/attendance', 'Attendance', 'pin'], ['/teacher/leave', 'Leave', 'out'], ['/teacher/problems', 'Report a problem', 'wrench']]]],
   admin: [[null, [['/admin', 'Overview', 'home']]],

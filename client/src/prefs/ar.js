@@ -1,6 +1,16 @@
 // Arabic text for every English string passed to t(). Keys are the English text exactly.
 // Anything missing falls back to English, so a new string never breaks the page.
 export default {
+  // Ask AcademicFlow
+  'Ask AcademicFlow': 'اسأل AcademicFlow', 'Ask': 'اسأل', 'Searching...': 'جارٍ البحث...', 'Your question': 'سؤالك', 'Sources': 'المصادر',
+  'Ask about your own term plans and saved materials. The answer only uses what is in them, and shows where each fact came from.': 'اسأل عن خططك الفصلية وموادك المحفوظة. تعتمد الإجابة على محتواها فقط، وتوضح مصدر كل معلومة.',
+  'for example When is Quiz 3 and what does it cover?': 'مثلاً: متى الاختبار القصير 3 وماذا يشمل؟',
+  'When is the next test in my course?': 'متى الاختبار القادم في مقرري؟', 'What do my plans say about integration by parts?': 'ماذا تقول خططي عن التكامل بالتجزئة؟',
+  'Which weeks are revision weeks?': 'ما أسابيع المراجعة؟', 'What homework have I made on substitution?': 'ما الواجبات التي أعددتها عن التعويض؟',
+  'Finding the right passages...': 'جارٍ إيجاد المقاطع المناسبة...', 'Answered by Claude from {n} passages in your materials': 'أجاب Claude اعتماداً على {n} مقاطع من موادك',
+  'No AI key on this server, so here are the passages that best match your question.': 'لا يوجد مفتاح ذكاء اصطناعي على هذا الخادم، وهذه المقاطع الأقرب إلى سؤالك.',
+  'Nothing in your materials matches this': 'لا يوجد في موادك ما يطابق هذا', 'Try other words, or add a term plan or save material to your library first.': 'جرّب كلمات أخرى، أو أضف خطة فصلية أو احفظ مادة في مكتبتك أولاً.',
+  'How closely this passage matches the question': 'مدى تطابق هذا المقطع مع السؤال',
   // Navigation and roles
   'My day': 'يومي', 'Make material': 'إعداد مادة', 'Library': 'المكتبة', 'My work': 'عملي', 'Attendance': 'الحضور',
   'Leave': 'الإجازات', 'Report a problem': 'الإبلاغ عن مشكلة', 'Overview': 'نظرة عامة', 'Staff': 'الموظفون',

@@ -12,6 +12,8 @@ WORKDIR /app/server
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 COPY server/ ./
+# Download the small embedding model used by Ask AcademicFlow, so it works from the first question
+RUN node -e "require('./src/services/rag/embedder').available().then((ok) => console.log('Embedding model ready:', ok))"
 COPY --from=web /app/client/dist /app/client/dist
 EXPOSE 5000
 CMD ["node", "src/server.js"]

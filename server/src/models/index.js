@@ -10,4 +10,5 @@ module.exports = {
   Timetable: require('./Timetable'),
   Notification: require('./Notification'),
   DocTemplate: require('./DocTemplate'),
+  Chunk: require('./Chunk'),
 };

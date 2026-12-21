@@ -12,12 +12,13 @@ Designed and built by **Yousef Hazem Abdulwahed** for schools and universities i
 
 - **Generative AI in a real product.** Uses the Claude API with PDF input and streaming, so the AI reads a teacher's actual syllabus and the answer appears line by line as it's written. It switches between Claude and Google Gemini, and falls back to offline content with no key.
 - **Prompting with real context.** Every request is built from the syllabus, the term plan and the school's own Word template, so the output fits the class instead of being generic.
+- **RAG with vector search.** "Ask AcademicFlow" answers a teacher's questions from their own term plans and saved materials. It splits them into passages, turns each one into an embedding vector, stores the vectors in MongoDB, and ranks passages by cosine similarity mixed with a BM25 keyword score. Claude then answers from the best passages only and cites each one. The embedding model runs inside Node with no extra API.
 - **Full stack JavaScript.** React 19 and Vite, Node.js and Express, MongoDB with Mongoose, built and shipped by one developer.
 - **Security.** JWT sign in with bcrypt, role based access for three roles, rate limiting, secure headers with helmet, and an audit log that can't be deleted.
 - **Location features.** GPS clock in, with the distance to the school gate checked on the server using the Haversine formula.
 - **Document generation.** Exports to PDF, Word and PowerPoint, and fills in each school's own Word template.
 - **Arabic and English.** Full right to left support, plus dark mode and a phone friendly layout.
-- **Testing and quality.** 144 automated tests, browser tests with Playwright, and a usability study with real users.
+- **Testing and quality.** 155 automated tests, browser tests with Playwright, and a usability study with real users.
 - **DevOps.** Runs anywhere with Docker and docker compose, and GitHub Actions runs the tests and builds the Docker image on every push. Deployed live on Render from a Dockerfile.
 - **Easy to run.** One click start on Mac and Windows that downloads and sets up everything by itself.
 
@@ -37,13 +38,25 @@ The whole app works in English and Arabic, on phones, in light or dark mode.
 |---|---|---|
 | ![Make material](docs/screenshots/generate.png) | ![Admin overview](docs/screenshots/admin.png) | ![Ministry view](docs/screenshots/ministry.png) |
 
+### Ask AcademicFlow (RAG)
+
+A teacher can ask things like "When is the next test?" or "What do my plans say about integration by parts?" and get a short answer with numbered sources that link to the term plan week or library item they came from.
+
+1. **Passages.** Each saved material and each week of a term plan is split into passages of about 900 characters, on paragraph and sentence boundaries, with a little overlap.
+2. **Embeddings.** Every passage becomes a 256 number vector using [Model2Vec potion-base-8M](https://huggingface.co/minishlab/potion-base-8M), a small open model that runs inside Node.js in about 30 MB of memory. I wrote the tokenizer and loader myself and checked the vectors match the official Python library.
+3. **Storage.** Passages and vectors live in MongoDB. They are only re-made when the material or plan changes.
+4. **Search.** The question is embedded the same way and passages are ranked by cosine similarity, mixed with a BM25 keyword score so exact codes like "LO2" still count. Weak matches are dropped, and each teacher only ever searches their own passages.
+5. **Answer.** Claude gets only the top passages and must cite them as [1], [2] and say so when the answer isn't there. Without an API key the app still shows the best passages.
+
+![Ask AcademicFlow](docs/screenshots/ask.png)
+
 ## How well it works
 
-All 144 automated tests, 25 end to end browser scenarios and 161 page checks pass. Pages load in under a third of a second, and AI material starts showing up after about one second. Four people from four different roles tried it and finished every task they started, with usability scores from 75 to 87.5. GPS clock in was the one place two of them needed help, so that's next on my list.
+All 155 automated tests, 25 end to end browser scenarios and 161 page checks pass. Pages load in under a third of a second, and AI material starts showing up after about one second. Four people from four different roles tried it and finished every task they started, with usability scores from 75 to 87.5. GPS clock in was the one place two of them needed help, so that's next on my list.
 
 ## Built with
 
-React and Vite on the front end, Node.js and Express on the server, MongoDB with Mongoose. Sign in uses JSON Web Tokens and bcrypt, with role based access. AI material comes from the Claude API, which reads the syllabus PDF and streams the answer. GPS clock in uses the browser's location and the Haversine formula. Exports use pdfkit and pptxgenjs, and charts use recharts.
+React and Vite on the front end, Node.js and Express on the server, MongoDB with Mongoose. Sign in uses JSON Web Tokens and bcrypt, with role based access. AI material comes from the Claude API, which reads the syllabus PDF and streams the answer. Ask AcademicFlow uses retrieval augmented generation with Model2Vec embeddings stored in MongoDB. GPS clock in uses the browser's location and the Haversine formula. Exports use pdfkit and pptxgenjs, and charts use recharts.
 
 ## Run it
 

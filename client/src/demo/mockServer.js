@@ -130,6 +130,16 @@ function handle(method, path, body) {
     return R(200, { leave: l });
   }
 
+  // ---------- ask (keyword search only in the static demo; the real server also uses embeddings and Claude) ----------
+  if (method === 'POST' && p === '/ask') {
+    const words = String(body.question || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
+    const hits = S.content.filter((c) => c.savedToLibrary !== false)
+      .map((c) => ({ c, score: words.filter((w) => `${c.topic} ${c.contentText || ''}`.toLowerCase().includes(w)).length / (words.length || 1) }))
+      .filter((h) => h.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+    return R(200, { answer: null, mode: hits.length ? 'passages' : 'empty', method: 'keyword',
+      sources: hits.map((h, i) => ({ n: i + 1, title: h.c.topic, kind: 'library', link: `/teacher/library/${h.c._id}`, text: (h.c.contentText || '').slice(0, 400), score: h.score })) });
+  }
+
   // ---------- problems ----------
   if (p === '/problems/me') return R(200, { reports: S.problems.filter((r) => r.user._id === u._id) });
   if (method === 'POST' && p === '/problems') {

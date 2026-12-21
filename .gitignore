@@ -13,3 +13,7 @@ server/uploads/
 *.log
 .DS_Store
 Thumbs.db
+
+# Embedding model, downloaded on first use
+server/models/
+node_modules

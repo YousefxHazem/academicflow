@@ -725,3 +725,13 @@ button.tt-cell:hover { background: var(--sf2); }
 .term-act { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
 @media (max-width: 760px) { .term-row { grid-template-columns: 1fr 80px; } .term-bar { grid-column: 1 / -1; grid-row: 2; } .term-act { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .roles { grid-template-columns: repeat(2, 1fr); } }
+
+/* Ask AcademicFlow */
+.ask-row { display: flex; gap: 10px; } .ask-row input { flex: 1; }
+.ask-answer { margin-bottom: 18px; }
+.ask-sources h4 { margin: 6px 0 8px; font-size: 14px; color: var(--mu); font-weight: 600; }
+.ask-src { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--ln2); color: inherit; text-decoration: none; }
+.ask-src:hover b { text-decoration: underline; }
+.ask-src b { display: block; font-weight: 600; margin-bottom: 2px; }
+.ask-n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c-blue) 25%, transparent); font-weight: 700; font-size: 13px; }
+@media (max-width: 640px) { .ask-row { flex-direction: column; } }
