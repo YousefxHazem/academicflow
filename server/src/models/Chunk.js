@@ -10,6 +10,7 @@ const chunkSchema = new mongoose.Schema({
   title: { type: String, required: true },
   link: { type: String, required: true }, // page in the app that shows the source
   week: Number,
+  schedule: { type: Boolean, default: false }, // the course's list of test and exam dates
   text: { type: String, required: true },
   embedding: { type: [Number], default: undefined },
 }, { timestamps: true });

@@ -12,6 +12,7 @@ const { TEMPLATES } = require('../templates');
 const claude = require('../claude');
 const { embed, cosine, basicTokens } = require('./embedder');
 
+const WHEN = /\b(when|date|dates|deadline|test|tests|quiz|quizzes|exam|exams|assessment|assessments|midterm|final)\b/i;
 const MIN_SIM = 0.35; // below this a passage is not about the question
 const TARGET = 900; // characters per passage
 const OVERLAP = 150;
@@ -65,6 +66,18 @@ async function sourcesFor(userId) {
     const name = `${c.code ? `${c.code} ` : ''}${c.name}`;
     const parts = [];
     if (c.specText) parts.push({ text: `## Course description\n\n${c.specText}` });
+    // One short passage with every test, quiz and exam and its date, so questions like
+    // "When is the next test?" find the whole schedule in one place, with the topics each one covers.
+    let from = 1;
+    const tests = [];
+    for (const w of c.weeks || []) {
+      for (const a of w.assessments || []) {
+        const topics = (c.weeks || []).filter((x) => x.n >= from && x.n <= w.n && !x.revision && x.topic).map((x) => x.topic);
+        tests.push(`- ${a.title || a.kind}: week ${w.n}${a.date ? `, ${a.date}` : w.start ? `, week of ${w.start}` : ''}${topics.length ? `. Covers: ${topics.join('; ')}` : ''}`);
+      }
+      if ((w.assessments || []).length) from = w.n + 1;
+    }
+    if (tests.length) parts.push({ text: `## Dates of tests, quizzes and exams\n\n${tests.join('\n')}`, schedule: true });
     for (const w of c.weeks || []) {
       const lines = [`## Week ${w.n}${w.topic ? `: ${w.topic}` : ''}${w.revision ? ' (revision)' : ''}`];
       if (w.start) lines.push(`Starts ${w.start}${w.end ? `, ends ${w.end}` : ''}.`);
@@ -94,13 +107,13 @@ async function refreshIndex(userId) {
   for (const s of sources) {
     const k = known.get(String(s.source));
     if (k && k.v === s.version && (k.vec > 0) === wantVectors) continue;
-    const pieces = s.parts.flatMap((p) => chunkText(p.text).map((text) => ({ text, week: p.week })));
+    const pieces = s.parts.flatMap((p) => chunkText(p.text).map((text) => ({ text, week: p.week, schedule: p.schedule })));
     const vecs = await embed(pieces.map((p) => `${s.title}\n${p.text}`));
     await Chunk.deleteMany({ user: userId, source: s.source });
     if (pieces.length) {
       await Chunk.insertMany(pieces.map((p, i) => ({
         user: userId, kind: s.kind, source: s.source, sourceVersion: s.version, title: s.title, link: s.link,
-        week: p.week, text: p.text, embedding: vecs ? Array.from(vecs[i]) : undefined,
+        week: p.week, schedule: Boolean(p.schedule), text: p.text, embedding: vecs ? Array.from(vecs[i]) : undefined,
       })));
     }
     n += 1;
@@ -126,7 +139,7 @@ function keywordScores(question, chunks) {
 }
 
 // The k passages that best match the question.
-async function search(userId, question, { k = 6 } = {}) {
+async function search(userId, question, { k = 8 } = {}) {
   await refreshIndex(userId);
   const chunks = await Chunk.find({ user: userId }).lean();
   if (!chunks.length) return { results: [], method: 'none' };
@@ -137,7 +150,7 @@ async function search(userId, question, { k = 6 } = {}) {
     c.kw = kw[i];
     const sim = qv && c.embedding?.length ? cosine(qv, c.embedding) : 0;
     const key = kw[i] / kwMax;
-    return { ...c, sim, score: qv ? 0.7 * sim + 0.3 * key : key };
+    return { ...c, sim, score: qv ? 0.6 * sim + 0.4 * key : key };
   })
     // Drop passages that only look a little alike and share no words with the question.
     .filter((c) => (qv ? c.sim >= MIN_SIM || c.kw > 0 : c.score > 0))
@@ -152,6 +165,17 @@ async function search(userId, question, { k = 6 } = {}) {
     per.set(id, (per.get(id) || 0) + 1);
     results.push(c);
     if (results.length === k) break;
+  }
+  // Questions about dates and assessments always get each course's test schedule (query routing),
+  // because a short list of dates is hard to find by meaning alone.
+  if (WHEN.test(question)) {
+    const schedules = scored.length ? chunks.filter((c) => c.schedule) : [];
+    for (const sc of schedules.slice(0, 3)) {
+      if (results.some((r) => String(r._id) === String(sc._id))) continue;
+      const hit = scored.find((c) => String(c._id) === String(sc._id)) || { ...sc, sim: 0, score: 0 };
+      if (results.length >= k) results.pop();
+      results.unshift(hit);
+    }
   }
   return { results, method: qv ? 'vector' : 'keyword' };
 }

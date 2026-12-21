@@ -18,7 +18,7 @@ Designed and built by **Yousef Hazem Abdulwahed** for schools and universities i
 - **Location features.** GPS clock in, with the distance to the school gate checked on the server using the Haversine formula.
 - **Document generation.** Exports to PDF, Word and PowerPoint, and fills in each school's own Word template.
 - **Arabic and English.** Full right to left support, plus dark mode and a phone friendly layout.
-- **Testing and quality.** 155 automated tests, browser tests with Playwright, and a usability study with real users.
+- **Testing and quality.** 156 automated tests, browser tests with Playwright, and a usability study with real users.
 - **DevOps.** Runs anywhere with Docker and docker compose, and GitHub Actions runs the tests and builds the Docker image on every push. Deployed live on Render from a Dockerfile.
 - **Easy to run.** One click start on Mac and Windows that downloads and sets up everything by itself.
 
@@ -45,14 +45,14 @@ A teacher can ask things like "When is the next test?" or "What do my plans say 
 1. **Passages.** Each saved material and each week of a term plan is split into passages of about 900 characters, on paragraph and sentence boundaries, with a little overlap.
 2. **Embeddings.** Every passage becomes a 256 number vector using [Model2Vec potion-base-8M](https://huggingface.co/minishlab/potion-base-8M), a small open model that runs inside Node.js in about 30 MB of memory. I wrote the tokenizer and loader myself and checked the vectors match the official Python library.
 3. **Storage.** Passages and vectors live in MongoDB. They are only re-made when the material or plan changes.
-4. **Search.** The question is embedded the same way and passages are ranked by cosine similarity, mixed with a BM25 keyword score so exact codes like "LO2" still count. Weak matches are dropped, and each teacher only ever searches their own passages.
+4. **Search.** The question is embedded the same way and passages are ranked by cosine similarity, mixed with a BM25 keyword score so exact codes like "LO2" still count. Questions about dates also always get each course's list of tests and exams. Weak matches are dropped, and each teacher only ever searches their own passages.
 5. **Answer.** Claude gets only the top passages and must cite them as [1], [2] and say so when the answer isn't there. Without an API key the app still shows the best passages.
 
 ![Ask AcademicFlow](docs/screenshots/ask.png)
 
 ## How well it works
 
-All 155 automated tests, 25 end to end browser scenarios and 161 page checks pass. Pages load in under a third of a second, and AI material starts showing up after about one second. Four people from four different roles tried it and finished every task they started, with usability scores from 75 to 87.5. GPS clock in was the one place two of them needed help, so that's next on my list.
+All 156 automated tests, 25 end to end browser scenarios and 161 page checks pass. Pages load in under a third of a second, and AI material starts showing up after about one second. Four people from four different roles tried it and finished every task they started, with usability scores from 75 to 87.5. GPS clock in was the one place two of them needed help, so that's next on my list.
 
 ## Built with
 

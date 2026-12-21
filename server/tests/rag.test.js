@@ -61,7 +61,7 @@ describe('POST /api/ask', () => {
     expect(r.body.mode).toBe('passages');
     expect(r.body.method).toBe(hasModel ? 'vector' : 'keyword');
     expect(r.body.sources.length).toBeGreaterThan(0);
-    expect(r.body.sources.length).toBeLessThan(7);
+    expect(r.body.sources.length).toBeLessThan(9);
     const top = r.body.sources.slice(0, 3).map((s) => s.text).join(' ');
     expect(top).toMatch(/integration by parts/i);
     expect(r.body.sources[0].link).toMatch(/^\/teacher\/(courses|library)\//);
@@ -78,6 +78,12 @@ describe('POST /api/ask', () => {
     const r = await request(app).post('/api/ask').set('Authorization', teacher).send({ question: 'probability tree diagrams LO2' }).expect(200);
     const mine = new Set((await M.Chunk.find({ user: me._id }).distinct('source')).map(String));
     for (const s of r.body.sources) expect(mine.has(s.link.split('/').pop())).toBe(true);
+  });
+  test('a question about dates always includes the course test schedule', async () => {
+    const r = await request(app).post('/api/ask').set('Authorization', teacher).send({ question: 'When is the next quiz?' }).expect(200);
+    const sched = r.body.sources.find((s) => /Dates of tests, quizzes and exams/.test(s.text));
+    expect(Boolean(sched)).toBe(true);
+    expect(sched.text).toMatch(/Covers: /);
   });
   test('a question unrelated to the materials finds nothing', async () => {
     const r = await request(app).post('/api/ask').set('Authorization', teacher).send({ question: 'zebra xylophone quasar' }).expect(200);
