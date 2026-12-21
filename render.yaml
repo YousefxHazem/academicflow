@@ -1,0 +1,8 @@
+# One-click live demo on Render (free plan). MongoDB runs inside the container.
+services:
+  - type: web
+    name: academicflow
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /api/health
